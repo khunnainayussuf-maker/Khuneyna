@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khunnaina Modern Fashion - Mtindo wa Kisasa Zanzibar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === RANGI NA MTINDO WA KAWAIDA === */
+        :root {
+            --coral: #FF6B6B;
+            --drop: #4ECDC4;
+            --ivory: #FFFFF0;
+            --dark: #2C3E50;
+            --gray: #95A5A6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--ivory) 0%, #f0f8ff 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* === NAVIGATION === */
+        header {
+            background: linear-gradient(90deg, var(--coral), var(--drop));
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            margin-top: 80px;
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(rgba(255,107,107,0.85), rgba(78,205,196,0.85)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23FFFFF0" width="1200" height="600"/><path fill="%23FF6B6B" d="M0 300L50 325L100 300L150 275L200 300L250 325L300 300L350 275L400 300L450 325L500 300L550 275L600 300L650 325L700 300L750 275L800 300L850 325L900 300L950 275L1000 300L1050 325L1100 300L1150 275L1200 300V600H0V300Z"/></svg>');
+            background-size: cover;
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--coral);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+        }
+
+        /* === SECTIONS === */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--coral), var(--drop));
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* === ABOUT SECTION === */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-left: 5px solid var(--coral);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card i {
+            font-size: 3rem;
+            color: var(--drop);
+            margin-bottom: 1rem;
+        }
+
+        /* === FASHION CATEGORIES === */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(255,107,107,0.9));
+            color: white;
+            padding: 2rem;
+        }
+
+        /* === CONTACT SECTION === */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--coral);
+            width: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--coral), var(--drop));
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* === FORM === */
+        .employee-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--drop);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--coral), var(--drop));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: var(--dark);
+            color: var(--ivory);
+            text-align: center;
+            padding: 2rem;
+            clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+            }
+            
+            footer {
+                clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+            }
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-tshirt"></i>
+                Khunnaina Modern Fashion
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Nyumbani</a></li>
+                <li><a href="#about">Kuhusu</a></li>
+                <li><a href="#fashion">Mitindo</a></li>
+                <li><a href="#contact">Mawasiliano</a></li>
+                <li><a href="#register">Usajili</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Khunnaina Modern Fashion</h1>
+            <p>Mtindo wa Kisasa kwa Wasichana na Wavulana Zanzibar</p>
+            <a href="#fashion" class="btn">
+                <i class="fas fa-shopping-bag"></i> Angalia Mitindo
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="fade-in">
+        <div class="container">
+            <h2>Kuhusu Sisi</h2>
+            <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                Khunnaina Modern Fashion ni kampuni ya mitindo ya kisasa inayojishughulisha na mavazi ya kila siku na maalum kwa 
+                wasichana na wavulana katika jamii ya Zanzibar. Tunazingatia ubunifu, ubora na kuwafurahisha wateja wetu.
+            </p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>Ubunifu wa Kipekee</h3>
+                    <p>Mitindo inayotoka katika ubunifu wa kipekee unaokwenda sambamba na mienendo ya leo.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-people-carry"></i>
+                    <h3>Kusaidia Jamii</h3>
+                    <p>Tunashirikiana na jamii kukuza vipaji vya mitindo na kutoa ajira kwa vijana.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Ubora wa Juu</h3>
+                    <p>Mavazi yetu yote yamefanywa kwa ubora wa hali ya juu na vifaa bora.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASHION CATEGORIES -->
+    <section id="fashion" class="fade-in" style="background: #f9f9f9;">
+        <div class="container">
+            <h2>Mitindo Yetu</h2>
+            <div class="categories">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=300&fit=crop" alt="Fashion Girls">
+                    <div class="category-overlay">
+                        <h3>Mitindo ya Wasichana</h3>
+                        <p>Mavazi ya kila siku, sherehe na matukio maalum kwa wasichana</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1495105787522-5334e3ffa0ef?w=400&h=300&fit=crop" alt="Fashion Boys">
+                    <div class="category-overlay">
+                        <h3>Mitindo ya Wavulana</h3>
+                        <p>Staili za kisasa na za klasika kwa wavulana wa kila rika</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=300&fit=crop" alt="Traditional">
+                    <div class="category-overlay">
+                        <h3>Mitindo ya Kitamaduni</h3>
+                        <p>Mchanganyiko wa kitamaduni na kisasa kwa matukio ya aina yote</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=300&fit=crop" alt="Accessories">
+                    <div class="category-overlay">
+                        <h3>Mapambo & Vifaa</h3>
+                        <p>Vionjo, viatu, mifuko na vifaa vingine vya kukamilisha mtindo wako</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="fade-in">
+        <div class="container">
+            <h2>Wasiliana Nasi</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Tupo Hapa Kukusaidia</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Maeneo:</strong><br>
+                            Zanzibar, Tanzania
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp:</strong><br>
+                            <a href="https://wa.me/255755765946" style="color: inherit;">
+                                +255 755 765 946
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Simu:</strong><br>
+                            0755 765 946
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email:</strong><br>
+                            khunnainayussuf@gmail.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Saa za Kazi:</strong><br>
+                            Ijumaa - Jumapili: 8:00 AM - 6:00 PM
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 2rem; text-align: center;">Fuata Mitindo Yetu</h3>
+                    <div class="social-links">
+                        <a href="https://instagram.com/Nnaynah_08" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://tiktok.com/@Nnayna" target="_blank" title="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/255755765946" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:khunnainayussuf@gmail.com" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- EMPLOYEE REGISTRATION FORM -->
+                <div class="employee-form" id="register">
+                    <h3>Usajili kwa Wafanyakazi</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--gray);">
+                        Jiunge na timu yetu ya ubunifu! Jaza fomu hapo chini.
+                    </p>
+                    <form id="employeeForm">
+                        <div class="form-group">
+                            <label for="name">Jina Kamili *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Namba ya Simu *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="position">Nafasi Unayomtaka *</label>
+                            <select id="position" name="position" required>
+                                <option value="">Chagua Nafasi</option>
+                                <option value="designer">Mbunifu wa Mavazi</option>
+                                <option value="tailor">Fundi Shati</option>
+                                <option value="sales">Mauzo</option>
+                                <option value="marketing">Masoko</option>
+                                <option value="other">Nyinginezo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Uzoefu (Miaka)</label>
+                            <input type="number" id="experience" name="experience" min="0" max="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Ujumbe au Maelezo Zaidi</label>
+                            <textarea id="message" name="message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Wasilisha Ombi
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-tshirt"></i>
+                Khunnaina Modern Fashion
+            </div>
+            <p>&copy; 2024 Khunnaina Modern Fashion. Haki zote zimehifadhiwa.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                Imetengenezwa na Khunnaina Mussa | Zanzibar, Tanzania
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('employeeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Log the data (in a real application, you'd send this to a server)
+            console.log('Employee Application:', data);
+            
+            // Show success message
+            alert('Asante! Ombi lako limepokelewa. Tutakupitia kwa njia ya email au simu.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+
+        // Add current year to footer
+        document.querySelector('footer p').innerHTML = `&copy; ${new Date().getFullYear()} Khunnaina Modern Fashion. Haki zote zimehifadhiwa.`;
+    </script>
+</body>
+</html>
